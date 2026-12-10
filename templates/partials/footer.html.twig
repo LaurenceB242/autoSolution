@@ -1,0 +1,36 @@
+<footer class="bg-light border-top mt-auto pt-5 pb-4 text-black">
+    <div class="container">
+        <div class="row g-4 mb-4">
+
+            <div class="col-12 col-md-6">
+                <a class="text-decoration-none fw-bold fs-4 text-primary d-inline-block mb-3" href="{{ path('homepage') }}">
+                    AutoSolution
+                </a>
+                <p class="small text-muted lh-base mb-0">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Votre garage de confiance pour l'achat et l'entretien de votre véhicule.
+                </p>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <h6 class="fw-bold text-uppercase small mb-3">Navigation</h6>
+                <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
+                    <li><a href="{{ path('homepage') }}" class="text-muted text-decoration-none">Accueil</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none">Catalogue</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <h6 class="fw-bold text-uppercase small mb-3">Contact</h6>
+                <ul class="list-unstyled small mb-0 d-flex flex-column gap-2 text-muted">
+                    <li>Rue du Garage 1, 1430 Rebecq</li>
+                    <li>+32 000 00 00 00</li>
+                    <li>contact@autosolution.be</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-top pt-4 small text-muted text-center">
+            &copy; {{ "now"|date("Y") }} <strong>AutoSolution</strong>. Tous droits réservés.
+        </div>
+    </div>
+</footer>

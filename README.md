@@ -90,3 +90,14 @@ Vu que ma table Galerie pour lié avec table voiture à une clé étrangère sou
 php bin/console make:controller HomeController <br>
 on crée un controller qui sera pour les router avec les chemins et il y aura automatiquement une template avec une view attribuer<br>
 ![controller](./docs/controller.png)<br>
+
+## Les fausses données
+composer require --dev orm-fixtures -> pour installer le bundle pour les fixtures <br>
+
+Puis on va crée un dossier Datafixtures et aussi générer des données aléatoires<br>
+
+composer require fakerphp/faker --dev<br>
+
+permettre d'exporté des fausses données aléatoires dans mysql<br>
+php bin/console doctrine:fixtures:load<br>
+![fixtures load](./docs/fixtureslLoad.png)<br>
