@@ -79,7 +79,7 @@ php bin/console doctrine:migrations:migrate -> importe dans mysql<br>
 ![migration bdd](./docs/exportBddResult.png)<br>
 ## Vérifier que nôtre shéma de base de donnée en symfo est valide où non
 php bin/console doctrine:schema:validate<br>
-![status bdd](./docs/exportBddResult.png)<br>
+![status bdd](./docs/statusBdd.png)<br>
 
 ## Bug table lié avec MyIsam -> InnoDB
 Vu que ma table Galerie pour lié avec table voiture à une clé étrangère sous le moteur MyIsam ça marche pas j'ai du changer en InnoDB
