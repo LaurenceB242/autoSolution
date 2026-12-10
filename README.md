@@ -1,0 +1,86 @@
+# Création Site Symfo
+crée le projet web avec : symfony new garage --version="7.4.*" --webapp<br>
+cd garage et code . pour entrer dans le bon fichier de code<br>
+
+# Mes Installations
+composer require symfony/webpack-encore-bundle symfony/ux-turbo symfony/stimulus-bundle<br>
+npm install<br>
+npm install bootstrap@v5.3.9<br>
+npm install bootstrap-icons --save-dev<br>
+composer install<br>
+composer require symfony/rate-limiter<br>
+composer require --dev orm-fixtures fakerphp/faker<br>
+composer require logger -> met à jour les fichiers composer.json et composer.lock, puis place le code dans le dossier vendor/<br>
+
+# Commande GIT
+git init (initialisé)<br>
+git branch -M main (mettre sur la branche principale)<br>
+git remote add origin lien du dépot.git<br>
+git pull origin main --allow-unrelated-histories (MAJ récupérer en local pour la license et le readme)<br>
+
+# BDD crée avec Symfo
+(avant dans .env donnée root et le nom projet et là en mysql -> DATABASE_URL="mysql://root:@127.0.0.1:3306/garage?serverVersion=8.0.32&charset=utf8mb4" )<br>
+
+php bin/console doctrine:database:create -> (ensuite pour crée la bdd)<br>
+
+mettre sur shéma où papier l'idée des tables et champs<br>
+![Schéma des tables et champs](./docs/shemaBdd.png)<br>
+
+## Entity : création de champs et tables de données
+
+![commande Entity](./docs/makeEntity.png)<br>
+
+php bin/console make:entity Voiture -> crée la table voiture avec un fichier entity Voiture.php et un répository pour VoitureRepository<br>
+
+![dossier crée avec Entity](./docs/dossierCreaEntity.png)<br>
+repository : C'est la classe chargée de faire les recherches et requêtes en base de données pour l'entité<br>
+
+entity : C'est la représentation d'une voiture en code PHP.<br>
+
+!!! Jamais mettre id dans les champs car symfo le met automatiquement<br>
+
+## Créations des champs
+php bin/console make:entity Voiture<br>
+![champs entity](./docs/champsEntity.png)<br>
+![champs entity2](./docs/commandeEntity.png)<br>
+### Voiture
+* `id` (integer, clé primaire auto)
+* `marque` (string)
+* `modele` (string)
+* `imageCover` (string)
+* `km` (integer)
+* `prix` (integer)
+* `nbProprietaires` (integer)
+* `cylindre` (integer)
+* `puissance` (integer)
+* `carburant` (string)
+* `anneeCirculation` (integer)
+* `transmission` (string)
+* `description` (text)
+* `options` (text)
+
+### Galerie
+* `id` (integer, clé primaire auto)
+* `path` (string)
+* `voiture` (relation ManyToOne vers Voiture -> colonne `voiture_id`)
+## Complètion avec la commande précédente
+![champs entity2](./docs/infoEntity.png)<br>
+
+## Créations de relation entre 2 tables
+
+![relation bdd](./docs/relationBdd.png)<br>
+
+orphanRemoval -> permet de supprimer les voitures avec les images lier avec YES si c'était no, on supprime une voiture mais les images resterais et pour des images lier à une voitures sa serait pas utile laissé les images <br>
+
+## Importé les champs crée et exporté dans mysql
+php bin/console make:migration -> Génère une migration<br>
+![migration bdd](./docs/importBdd.png)<br>
+php bin/console doctrine:migrations:migrate -> importe dans mysql<br>
+![migration bdd](./docs/exportBddResult.png)<br>
+## Vérifier que nôtre shéma de base de donnée en symfo est valide où non
+php bin/console doctrine:schema:validate<br>
+![status bdd](./docs/exportBddResult.png)<br>
+
+## Bug table lié avec MyIsam -> InnoDB
+Vu que ma table Galerie pour lié avec table voiture à une clé étrangère sous le moteur MyIsam ça marche pas j'ai du changer en InnoDB
+![InnoDB bdd](./docs/MoteurInnodb.png)<br>
