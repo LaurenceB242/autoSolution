@@ -84,3 +84,9 @@ php bin/console doctrine:schema:validate<br>
 ## Bug table lié avec MyIsam -> InnoDB
 Vu que ma table Galerie pour lié avec table voiture à une clé étrangère sous le moteur MyIsam ça marche pas j'ai du changer en InnoDB
 ![InnoDB bdd](./docs/MoteurInnodb.png)<br>
+
+## Crée les pages
+### controller
+php bin/console make:controller HomeController <br>
+on crée un controller qui sera pour les router avec les chemins et il y aura automatiquement une template avec une view attribuer<br>
+![controller](./docs/controller.png)<br>
