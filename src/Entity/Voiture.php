@@ -6,6 +6,7 @@ use App\Repository\VoitureRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: VoitureRepository::class)]
@@ -17,42 +18,65 @@ class Voiture
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Veuillez renseigner la marque")]
+    #[Assert\Length(min: 2, max: 255, minMessage: "La marque doit faire au moins 2 caractères", maxMessage: "La marque ne doit pas dépasser 255 caractères")]
     private ?string $marque = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Veuillez renseigner le modèle")]
+    #[Assert\Length(min: 1, max: 255, maxMessage: "Le modèle ne doit pas dépasser 255 caractères")]
     private ?string $modele = null;
 
     #[ORM\Column(length: 255)]
     private ?string $imageCover = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "Veuillez renseigner le kilométrage")]
+    #[Assert\PositiveOrZero(message: "Le kilométrage ne peut pas être négatif")]
     private ?int $km = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
+    #[Assert\NotBlank(message: "Veuillez renseigner le prix")]
+    #[Assert\Positive(message: "Le prix doit être supérieur à 0")]
     private ?string $prix = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "Veuillez renseigner le nombre de propriétaires")]
+    #[Assert\Range(min: 1, max:10,notInRangeMessage: "Le nombre de propriétaires doit être entre {{ min }} et {{ max }}")]
     private ?int $nbProprietaires = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "Veuillez renseigner la cylindrée")]
+    #[Assert\Positive(message: "La cylindrée doit être supérieure à 0")]
     private ?int $cylindre = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "Veuillez renseigner la puissance")]
+    #[Assert\Positive(message: "La puissance doit être supérieure à 0")]
     private ?int $puissance = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\NotBlank(message: "Veuillez choisir un carburant")]
+    #[Assert\Choice(choices: ['Essence', 'Diesel', 'Hybride', 'Electrique'], message: "Carburant invalide")]
     private ?string $carburant = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: "Veuillez renseigner l'année de mise en circulation")]
+    #[Assert\Range(min: 1950, max: 2100, notInRangeMessage: "L'année doit être entre {{ min }} et {{ max }}")]
     private ?int $anneeCirculation = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\NotBlank(message: "Veuillez choisir une transmission")]
+    #[Assert\Choice(choices: ['Manuelle', 'Automatique'], message: "Transmission invalide")]
     private ?string $transmission = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: "Veuillez renseigner la description")]
+    #[Assert\Length(min: 20, minMessage: "La description doit faire au moins 20 caractères")]
     private ?string $description = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: "Veuillez renseigner les options")]
     private ?string $options = null;
 
     /**

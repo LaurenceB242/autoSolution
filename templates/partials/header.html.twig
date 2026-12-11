@@ -1,27 +1,19 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm border-bottom py-3">
-    <div class="container">
+{% set currentRoute = app.request.attributes.get('_route') %}
+<nav id="mainNav" class="navbar navbar-expand-lg {{ nav_class|default('nav-transparent nav-glass') }}">
+    <div class="nav-pill">
+        <a class="navbar-brand fw-bold" href="{{ path('homepage') }}">AS</a>
 
-        <a class="navbar-brand fw-bold fs-4 text-primary" href="{{ path('homepage') }}">
-            AutoSolution
-        </a>
-
-        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="mainNavbar">
-            {% set currentRoute = app.request.attributes.get('_route') %}
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+            <ul class="navbar-nav ms-auto gap-1">
                 <li class="nav-item">
-                    <a class="nav-link px-3 rounded-pill fw-medium {{ currentRoute == 'homepage' ? 'active text-primary fw-semibold bg-light' : 'text-black' }}"
-                       href="{{ path('homepage') }}">
-                        Accueil
-                    </a>
+                    <a class="nav-link {{ currentRoute == 'homepage' ? 'active' : '' }}" href="{{ path('homepage') }}">Accueil</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link px-3 rounded-pill fw-medium text-black" href="#">
-                        Catalogue
-                    </a>
+                    <a class="nav-link {{ currentRoute starts with 'voitures_' and currentRoute != 'voitures_create' ? 'active' : '' }}" href="{{ path('voitures_index') }}">Catalogue</a>
                 </li>
             </ul>
         </div>

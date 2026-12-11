@@ -12,17 +12,20 @@
     <body class="d-flex flex-column min-vh-100">
         {% include "partials/header.html.twig" %}
 
-        {% for label, messages in app.flashes %}
-            <div class="container my-3">
-                <div class="alert alert-{{ label }}">
-                    {% for message in messages %}
-                        <p class="mb-0">{{ message|raw }}</p>
-                    {% endfor %}
+        <main class="flex-grow-1 {% block main_class %}page-offset{% endblock %}">
+            {% for label, messages in app.flashes %}
+                <div class="container mb-3">
+                    <div class="alert alert-{{ label }}">
+                        {% for message in messages %}
+                            <p class="mb-0">{{ message|raw }}</p>
+                        {% endfor %}
+                    </div>
                 </div>
-            </div>
-        {% endfor %}
+            {% endfor %}
 
-        {% block body %}{% endblock %}
+            {% block body %}{% endblock %}
+        </main>
+
         {% include "partials/footer.html.twig" %}
         {{ encore_entry_script_tags('app') }}
         {% block javascripts %}{% endblock %}

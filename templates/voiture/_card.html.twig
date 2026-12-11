@@ -1,0 +1,29 @@
+{% set url = path('voitures_show', {'id': voiture.id}) %}
+<div class="card h-100 border-0 rounded-4 overflow-hidden voiture-card">
+    <div class="car-media">
+        <a href="{{ url }}">
+            <img src="{{ voiture.imageCover }}" alt="{{ voiture.marque }} {{ voiture.modele }}" class="card-img-top" loading="lazy">
+        </a>
+        <span class="car-tag">{{ voiture.carburant }}</span>
+        <div class="car-overlay">
+            <span class="car-brand">{{ voiture.marque }}</span>
+            <h5 class="car-model">{{ voiture.modele }}</h5>
+        </div>
+    </div>
+
+    <div class="card-body d-flex flex-column">
+        <ul class="car-specs">
+            <li><i class="bi bi-calendar3"></i> {{ voiture.anneeCirculation }}</li>
+            <li><i class="bi bi-speedometer2"></i> {{ voiture.km|number_format(0, ',', ' ') }} km</li>
+            <li><i class="bi bi-gear"></i> {{ voiture.transmission }}</li>
+        </ul>
+
+        <div class="d-flex align-items-end justify-content-between mt-auto pt-3">
+            <div>
+                <small class="car-price-label">Prix</small>
+                <div class="car-price">{{ voiture.prix|number_format(0, ',', ' ') }} €</div>
+            </div>
+            <a href="{{ url }}" class="btn btn-dark rounded-pill px-4 car-cta">Découvrir</a>
+        </div>
+    </div>
+</div>

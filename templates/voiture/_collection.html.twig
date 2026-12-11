@@ -1,0 +1,46 @@
+{# 1. Bloc conteneur principal de la collection #}
+{% block _voiture_galeries_widget %}
+    <div class="mb-3">
+        <label class="form-label fw-bold text-dark mb-1">Galerie d'images</label>
+        <p class="text-dark small mb-3">Ajoutez les photos de la voiture (intérieur, extérieur, détails...).</p>
+
+        <div id="voiture_galeries_list" class="d-flex flex-column gap-2 mb-3">
+            {{ form_widget(form) }}
+        </div>
+
+        <input type="hidden" id="widgets-counter" value="{{ form|length }}">
+
+        <div>
+            <button type="button" id="add-image" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-2 fw-semibold shadow-sm">
+                Ajouter une image
+            </button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block _voiture_galeries_entry_row %}
+    {{ form_widget(form) }}
+{% endblock %}
+
+{% block _voiture_galeries_entry_widget %}
+    <div class="bg-light border rounded-3 p-3" id="block_{{ id }}">
+        <div class="row g-2 align-items-end">
+
+        <div class="col-12 col-md-9">
+            <label class="form-label text-dark small fw-semibold mb-1" for="{{ form.file.vars.id }}">Photo</label>
+            {{ form_widget(form.file, {'attr': {'class': 'form-control form-control-sm'}}) }}
+            {{ form_errors(form.file) }}
+        </div>
+
+            <div class="col-12 col-md-3">
+                <button type="button"
+                        class="btn btn-outline-danger btn-sm rounded-pill w-100 fw-semibold"
+                        data-action="delete"
+                        data-target="#block_{{ id }}">
+                    Supprimer
+                </button>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

@@ -101,3 +101,26 @@ composer require fakerphp/faker --dev<br>
 permettre d'exporté des fausses données aléatoires dans mysql<br>
 php bin/console doctrine:fixtures:load<br>
 ![fixtures load](./docs/fixtureslLoad.png)<br>
+
+## Crée les formulaires 
+php bin/console make:form VoitureType Voiture <br>
+Permet de crée un formulaire simple préfait <br>
+Il lit l'entité crée et lie déjà les champs avant de complété<br>
+![formulaire init](./docs/baseFrm.png)<br>
+
+Pour les formulaires, on a les twig form<br>
+form_start/form_end début où fin d'un formulaire<br>
+form_widget(RegistartionForm) permet d'afficher le code HTML d'un formulaire<br>
+
+## Ajouter les contraintes (Assert) pour vérifier l'entrer de champs
+on ajoute à l'entité concerné : use Symfony\Component\Validator\Constraints as Assert;<br>
+![assert](./docs/assert.png)<br>
+
+## Les données du formulaire
+ici un exemple de comment on met les informations dans nôtre formulaire crée:
+![FormulaireType](./docs/formulaireType.png)<br>
+
+## Changer dans formulaire lien par fichier
+On va utiliser FileType::class aux lieux de UrlType::class<br>
+On va aussi pouvoir dire quel fichier autorisé avec mimeTypes:<br>
+![FileType](./docs/filetype.png)<br>

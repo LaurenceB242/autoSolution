@@ -31,7 +31,7 @@ class AppFixtures extends Fixture
             $marque = $faker->randomElement(array_keys($modeles));
             $modele = $faker->randomElement($modeles[$marque]);
             $imageCover = "https://picsum.photos/id/" . $i . "/1000/600";
-            $description = "<p>" . join("</p><p>", $faker->paragraphs(3)) . "</p>";
+            $description = join("\n\n", $faker->paragraphs(3));
             $options = join(', ', $faker->words(6));
 
             $voiture->setMarque($marque)

@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue{% endblock %}
+
+{% block body %}
+<div class="container pt-0 pb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4 pb-2 border-bottom">
+        <div>
+            <h1 class="fw-bold mb-1">Nos voitures</h1>
+            <p class="text-muted mb-0">Découvrez les véhicules de notre showroom.</p>
+        </div>
+        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fs-6">
+            {{ voitures|length }} {{ voitures|length > 1 ? 'voitures' : 'voiture' }}
+        </span>
+    </div>
+
+    <div class="row g-4">
+        {% for voiture in voitures %}
+            <div class="col-12 col-md-6 col-lg-4">
+                {% include 'voiture/_card.html.twig' %}
+            </div>
+        {% else %}
+        <div class="col-12 text-center py-5">
+            <div class="p-5 bg-light rounded-4 border">
+                <h3 class="fw-semibold">Aucune voiture disponible</h3>
+                <p class="text-muted mb-0">Revenez plus tard pour découvrir nos nouveaux véhicules.</p>
+            </div>
+        </div>
+      {% endfor %}
+    </div>
+</div>
+{% endblock %}
