@@ -1,5 +1,6 @@
 # Projet Fictif Auto Solution 
-
+![Design du Site](docs/designsite-ezgif.com-video-to-gif-converter.gif)
+![Démonstration des Asserts](docs/lesAsserts-ezgif.com-video-to-gif-converter.gif)
 # Création Site Symfo
 crée le projet web avec : symfony new garage --version="7.4.*" --webapp<br>
 cd garage et code . pour entrer dans le bon fichier de code<br>
