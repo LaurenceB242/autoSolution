@@ -13,7 +13,8 @@ use Doctrine\Persistence\ManagerRegistry;
 class GalerieRepository extends ServiceEntityRepository
 {
     /**
-     * Undocumented function
+     *  Retourne une fonction 
+     *  qui utilise ManagerRegistry pour gérer les tables liés à Galerie en bdd
      *
      * @param ManagerRegistry $registry
      */

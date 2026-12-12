@@ -132,5 +132,5 @@ Quand on mentionne pas label dans formulaire Symfony prend par défaut l'informa
 Quand on impose un label ça affichera le texte mis par défaut
 ![code label defaut](./docs/codelabel.png)<br>
 ![label defaut](./docs/labelfrm.png)<br>
-![label transmission](./docs/codelabel.png)<br>
+![label transmission](./docs/transmission.png)<br>
 
