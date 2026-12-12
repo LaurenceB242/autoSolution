@@ -21,7 +21,7 @@
         <div class="d-flex align-items-end justify-content-between mt-auto pt-3">
             <div>
                 <small class="car-price-label">Prix</small>
-                <div class="car-price">{{ voiture.prix|number_format(0, ',', ' ') }} €</div>
+                <div class="car-price">{{ voiture.prix|number_format(2, ',', ' ') }} €</div>
             </div>
             <a href="{{ url }}" class="btn btn-dark rounded-pill px-4 car-cta">Découvrir</a>
         </div>

@@ -10,6 +10,12 @@ use Faker\Factory;
 
 class AppFixtures extends Fixture
 {
+    /**
+     * Undocumented function
+     *
+     * @param ObjectManager $manager
+     * @return void
+     */
     public function load(ObjectManager $manager): void
     {
         $faker = Factory::create('fr_FR');
@@ -24,7 +30,7 @@ class AppFixtures extends Fixture
         ];
         $carburants    = ['Essence', 'Diesel', 'Hybride', 'Electrique'];
         $transmissions = ['Manuelle', 'Automatique'];
-
+        
         for ($i = 1; $i <= 30; $i++) {
             $voiture = new Voiture();
 

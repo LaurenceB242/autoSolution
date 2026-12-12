@@ -7,6 +7,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * Permet avoir une extension de voitures pour utilisé avec Voiture.php
  * @extends ServiceEntityRepository<Voiture>
  */
 class VoitureRepository extends ServiceEntityRepository

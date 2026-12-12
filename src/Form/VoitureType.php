@@ -17,7 +17,15 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class VoitureType extends AbstractType
-{
+{   
+    /**
+    * Retourne le label (comme un titre), placeholder met un texte et un tableaux d'options puis retourne tout en tableaux
+    *
+    * @param string $label
+    * @param string $placeholder
+    * @param array $options
+    * @return array
+    */
     private function getConfiguration(string $label, string $placeholder, array $options = []): array
     {
         return array_merge_recursive([
@@ -28,6 +36,17 @@ class VoitureType extends AbstractType
         ], $options);
     }
 
+    /**
+     * Undocumented function
+     * 
+     * C'est une fonction permettant d'ajouter des champs dans un formulaire avec FormBuilder Interface
+     * Un tableaux des options
+     * et il retourne rien en dehors 
+     *
+     * @param FormBuilderInterface $builder
+     * @param array $options
+     * @return void
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -75,12 +94,19 @@ class VoitureType extends AbstractType
             ->add('options', TextareaType::class, $this->getConfiguration('Options', 'Ex : GPS, climatisation, caméra de recul'))
             ->add('galeries', CollectionType::class, [
                 'entry_type' => GalerieType::class,
-                'allow_add' => true, 
+                'allow_add' => true,
                 'allow_delete' => true,
             ])
         ;
     }
 
+    /**
+     * C'est une fonction qui av utilisé Options Resolver pour vérifier le formulaire
+     * et retourne rien dehors de sa fonction
+     *
+     * @param OptionsResolver $resolver
+     * @return void
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

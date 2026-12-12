@@ -12,6 +12,15 @@ use Symfony\Component\Validator\Constraints\NotNull;
 
 class GalerieType extends AbstractType
 {
+    /**
+     * C'est une fonction qui va utilisé FormBuilderInterface pour permettre l'ajous de champs dans le formulaire
+     * avec un tableaux d'options
+     * et retourne rien
+     *
+     * @param FormBuilderInterface $builder
+     * @param array $options
+     * @return void
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -31,7 +40,12 @@ class GalerieType extends AbstractType
             ])
         ;
     }
-
+    /**
+     * Options permettant de vérifier le formulaire retournant rien
+     *
+     * @param OptionsResolver $resolver
+     * @return void
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults(['data_class' => Galerie::class]);

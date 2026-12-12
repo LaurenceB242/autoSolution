@@ -8,6 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: GalerieRepository::class)]
 class Galerie
 {
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -15,7 +16,11 @@ class Galerie
 
     #[ORM\Column(length: 255)]
     private ?string $path = null;
-
+    /**
+     * Retourne l'objet voiture en null
+     *
+     * @var Voiture|null
+     */
     #[ORM\ManyToOne(inversedBy: 'galeries')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Voiture $voiture = null;

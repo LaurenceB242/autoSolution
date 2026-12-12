@@ -1,3 +1,5 @@
+# Projet Fictif Auto Solution 
+
 # Création Site Symfo
 crée le projet web avec : symfony new garage --version="7.4.*" --webapp<br>
 cd garage et code . pour entrer dans le bon fichier de code<br>
@@ -124,3 +126,11 @@ ici un exemple de comment on met les informations dans nôtre formulaire crée:
 On va utiliser FileType::class aux lieux de UrlType::class<br>
 On va aussi pouvoir dire quel fichier autorisé avec mimeTypes:<br>
 ![FileType](./docs/filetype.png)<br>
+
+## Les labels formulaire
+Quand on mentionne pas label dans formulaire Symfony prend par défaut l'information du label du champs concerné<br>
+Quand on impose un label ça affichera le texte mis par défaut
+![code label defaut](./docs/codelabel.png)<br>
+![label defaut](./docs/labelfrm.png)<br>
+![label transmission](./docs/codelabel.png)<br>
+

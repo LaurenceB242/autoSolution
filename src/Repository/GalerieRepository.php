@@ -7,10 +7,16 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * Permet d'avoir une extension de Galerie pour l'utilisé avec Galerie.php
  * @extends ServiceEntityRepository<Galerie>
  */
 class GalerieRepository extends ServiceEntityRepository
 {
+    /**
+     * Undocumented function
+     *
+     * @param ManagerRegistry $registry
+     */
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Galerie::class);

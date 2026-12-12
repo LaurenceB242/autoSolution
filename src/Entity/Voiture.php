@@ -11,7 +11,8 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: VoitureRepository::class)]
 class Voiture
-{
+{   
+ 
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -74,12 +75,13 @@ class Voiture
     #[Assert\NotBlank(message: "Veuillez renseigner la description")]
     #[Assert\Length(min: 20, minMessage: "La description doit faire au moins 20 caractères")]
     private ?string $description = null;
-
+   
     #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank(message: "Veuillez renseigner les options")]
     private ?string $options = null;
 
-    /**
+    /** 
+     * Galerie est affecté à Collection
      * @var Collection<int, Galerie>
      */
     #[ORM\OneToMany(targetEntity: Galerie::class, mappedBy: 'voiture', orphanRemoval: true)]
@@ -252,6 +254,7 @@ class Voiture
     }
 
     /**
+     * Retourne ma Galerie
      * @return Collection<int, Galerie>
      */
     public function getGaleries(): Collection
@@ -272,7 +275,6 @@ class Voiture
     public function removeGalery(Galerie $galery): static
     {
         if ($this->galeries->removeElement($galery)) {
-            // set the owning side to null (unless already changed)
             if ($galery->getVoiture() === $this) {
                 $galery->setVoiture(null);
             }
