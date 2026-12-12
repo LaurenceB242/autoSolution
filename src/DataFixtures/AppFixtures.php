@@ -11,7 +11,8 @@ use Faker\Factory;
 class AppFixtures extends Fixture
 {
     /**
-     * Undocumented function
+     * c'est une fonction qui utilise ObjectManager permettant d'utilisé les fixtures (fausses données)
+     * et il retourne rien
      *
      * @param ObjectManager $manager
      * @return void
