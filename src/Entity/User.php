@@ -121,27 +121,26 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         // @deprecated, to be removed when upgrading to Symfony 8
     }
 
-    public function getPrenom(): ?string
-    {
-        return $this->prenom;
+    public function getPrenom(): ?string 
+    { 
+        return $this->prenom; 
+    }
+    public function setPrenom(?string $prenom): static 
+    { 
+        $this->prenom = $prenom; return $this; 
     }
 
-    public function setPrenom(string $prenom): static
-    {
-        $this->prenom = $prenom;
-
-        return $this;
+    public function getNom(): ?string 
+    { 
+        return $this->nom; 
+    }
+    public function setNom(?string $nom): static 
+    { 
+        $this->nom = $nom; return $this; 
     }
 
-    public function getNom(): ?string
-    {
-        return $this->nom;
-    }
-
-    public function setNom(string $nom): static
-    {
-        $this->nom = $nom;
-
-        return $this;
+    public function getFullName(): string 
+    { 
+        return $this->prenom . ' ' . $this->nom; 
     }
 }

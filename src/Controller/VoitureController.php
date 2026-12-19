@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\String\Slugger\SluggerInterface;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 
 final class VoitureController extends AbstractController
@@ -33,12 +34,15 @@ final class VoitureController extends AbstractController
      * et SluggerInterface pour transformer une chaîne de texte en slug d'url
      * et renvoie une réponse
      * 
+     * Ajout d'une voiture (réservé à l'admin) avec   #[IsGranted('ROLE_ADMIN')]
+     * 
      * @param Request $request
      * @param EntityManagerInterface $manager
      * @param SluggerInterface $slugger
      * @return Response
      */
     #[Route('/voitures/nouvelle', name: 'voitures_create')]
+    #[IsGranted('ROLE_ADMIN')]
     public function create(Request $request, EntityManagerInterface $manager, SluggerInterface $slugger): Response
     {
         $voiture = new Voiture();
@@ -75,7 +79,71 @@ final class VoitureController extends AbstractController
             'myForm' => $form->createView()
         ]);
     }
-    
+    /**
+     * Modification d'une voiture (réservé à l'admin).
+     * Doit rester AVANT la route show.
+     */
+    #[Route('/voitures/{id}/modifier', name: 'voitures_edit', requirements: ['id' => '\d+'])]
+    #[IsGranted('ROLE_ADMIN')]
+    public function edit(Voiture $voiture, Request $request, EntityManagerInterface $manager, SluggerInterface $slugger): Response
+    {
+        $form = $this->createForm(VoitureType::class, $voiture, ['is_edit' => true]);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            // nouvelle couverture ? sinon on garde l'ancienne
+            $cover = $form->get('imageCoverFile')->getData();
+            if ($cover) {
+                $this->removeFile($voiture->getImageCover());
+                $voiture->setImageCover($this->upload($cover, $slugger));
+            }
+
+            foreach ($form->get('galeries') as $entry) {
+                $galerie = $entry->getData();
+                $file = $entry->get('file')->getData();
+                if ($file) {
+                    $this->removeFile($galerie->getPath());
+                    $galerie->setPath($this->upload($file, $slugger));
+                }
+                $galerie->setVoiture($voiture);
+                $manager->persist($galerie);
+            }
+
+            $manager->flush();
+
+            $this->addFlash('warning', "La voiture <strong>" . $voiture->getMarque() . " " . $voiture->getModele() . "</strong> a bien été modifiée");
+
+            return $this->redirectToRoute('voitures_show', ['id' => $voiture->getId()]);
+        }
+
+        return $this->render('voiture/new.html.twig', [
+            'myForm' => $form->createView(),
+            'voiture' => $voiture,
+        ]);
+    }
+
+    /**
+     * Suppression (POST + jeton CSRF, réservé à l'admin).
+     */
+    #[Route('/voitures/{id}/supprimer', name: 'voitures_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
+    public function delete(Voiture $voiture, Request $request, EntityManagerInterface $manager): Response
+    {
+        if ($this->isCsrfTokenValid('delete' . $voiture->getId(), (string) $request->request->get('_token'))) {
+            $this->removeFile($voiture->getImageCover());
+            foreach ($voiture->getGaleries() as $galerie) {
+                $this->removeFile($galerie->getPath());
+            }
+            $manager->remove($voiture);
+            $manager->flush();
+
+            $this->addFlash('success', "La voiture a bien été supprimée");
+        }
+
+        return $this->redirectToRoute('voitures_index');
+    }
+
     #[Route('/voitures/{id}', name: 'voitures_show', requirements: ['id' => '\d+'])]
     public function show(Voiture $voiture): Response
     {
@@ -99,6 +167,19 @@ final class VoitureController extends AbstractController
         $name = $base . '-' . uniqid() . '.' . $file->guessExtension();
         $file->move($this->getParameter('kernel.project_dir') . '/public/uploads/voitures', $name);
 
-        return '/uploads/voitures/' . $name;
+               return '/uploads/voitures/' . $name;
+    }
+
+    /**
+     * Supprime un fichier uploadé (ignore les liens externes comme picsum).
+     */
+    private function removeFile(?string $path): void
+    {
+        if ($path && str_starts_with($path, '/uploads/voitures/')) {
+            $full = $this->getParameter('kernel.project_dir') . '/public' . $path;
+            if (is_file($full)) {
+                unlink($full);
+            }
+        }
     }
 }

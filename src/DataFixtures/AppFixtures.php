@@ -1,11 +1,12 @@
 <?php
 
 namespace App\DataFixtures;
-
+use App\Entity\User;
 use App\Entity\Voiture;
 use App\Entity\Galerie;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Faker\Factory;
 
 class AppFixtures extends Fixture
@@ -17,10 +18,19 @@ class AppFixtures extends Fixture
      * @param ObjectManager $manager
      * @return void
      */
+    public function __construct(private UserPasswordHasherInterface $hasher)
+    {
+    }
     public function load(ObjectManager $manager): void
     {
         $faker = Factory::create('fr_FR');
-
+        $admin = new User();
+        $admin->setEmail('admin@autosolution.be')
+            ->setPrenom('Admin')
+            ->setNom('AutoSolution')
+            ->setRoles(['ROLE_ADMIN']);
+        $admin->setPassword($this->hasher->hashPassword($admin, 'Admin#2027!'));
+        $manager->persist($admin);
         $modeles = [
             'Renault'    => ['Clio', 'Megane', 'Captur'],
             'Peugeot'    => ['208', '308', '3008'],

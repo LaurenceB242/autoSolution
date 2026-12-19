@@ -156,4 +156,18 @@ del src\Repository\UserRepository.php<br>
 vérifier la migration : dir migrations <br>
 ![UserEntity](./docs/userentity.png)<br>
 
+php bin/console make:form RegistrationType User -> permet crée le formulaire inscription <br>
 
+php bin/console make:controller AccountController -> pour crée un contrôleur pour les comptes<br>
+
+public function __construct(private UserPasswordHasherInterface $hasher)
+{}<b>
+
+c'est la version simplifier de : private UserPasswordHasherInterface $hasher;
+
+public function __construct(UserPasswordHasherInterface $hasher)
+{
+    $this->hasher = $hasher;
+}<br>
+
+permet de vérifier mes routes : php bin/console debug:router <br>
