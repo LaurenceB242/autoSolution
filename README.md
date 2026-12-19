@@ -154,7 +154,7 @@ Si tu fais une erreur tu peux supprimer avec...<br>
 del src\Entity\User.php<br>
 del src\Repository\UserRepository.php<br>
 vérifier la migration : dir migrations<br>
-![User Entity](./docs/userntity.png)<br>
+![User Entity](./docs/userentity.png)<br>
 
 php bin/console make:form RegistrationType User -> permet crée le formulaire inscription <br>
 
