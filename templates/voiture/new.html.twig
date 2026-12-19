@@ -18,7 +18,7 @@
             <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
 
                 <div class="pb-3 mb-4 border-bottom">
-                    <h1 class="h3 fw-bold text-dark mb-1">Ajouter une voiture</h1>
+                    <h1 class="h3 fw-bold text-dark mb-1">{{ voiture is defined ? 'Modifier la voiture' : 'Ajouter une voiture' }}</h1>
                     <p class="text-dark small mb-0">Remplissez les informations ci-dessous pour ajouter un véhicule au showroom.</p>
                 </div>
 
@@ -32,7 +32,7 @@
                         <a href="{{ path('voitures_index') }}" class="btn btn-outline-dark rounded-pill px-4 py-2 w-100 w-sm-auto order-2 order-sm-1">
                             Annuler
                         </a>
-                        <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm w-100 w-sm-auto order-1 order-sm-2">
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm w-100 w-sm-auto order-1 order-sm-2">{{ voiture is defined ? 'Enregistrer les modifications' : 'Ajouter la voiture' }}
                             Ajouter la voiture
                         </button>
                     </div>

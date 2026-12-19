@@ -174,3 +174,6 @@ permet de vérifier mes routes : php bin/console debug:router <br>
 
 On ajoute la table user dans la bdd 
 ![table user](./docs/bdduser.png)<br>
+
+crée une nouvelle page pour l'inscription : New-Item -ItemType File templates\account\registration.html.twig<br>
+

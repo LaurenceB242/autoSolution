@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% form_theme myForm 'bootstrap_5_layout.html.twig' %}
+
+{% block body %}
+<div class="container pb-5" style="max-width: 560px;">
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+        <h1 class="h3 fw-bold mb-4">Créer un compte</h1>
+
+        {{ form_start(myForm, {'attr': {'novalidate': 'novalidate'}}) }}
+            {{ form_widget(myForm) }}
+            <button type="submit" class="btn btn-primary rounded-pill w-100 py-2 mt-3">S'inscrire</button>
+        {{ form_end(myForm) }}
+
+        <p class="small text-center mt-4 mb-0">
+            Déjà inscrit ? <a href="{{ path('account_login') }}">Connexion</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
