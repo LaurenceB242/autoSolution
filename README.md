@@ -171,3 +171,6 @@ public function __construct(UserPasswordHasherInterface $hasher)
 }<br>
 
 permet de vérifier mes routes : php bin/console debug:router <br>
+
+On ajoute la table user dans la bdd 
+![table user](./docs/bdduser.png)<br>
