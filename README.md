@@ -18,6 +18,8 @@ composer require symfony/rate-limiter<br>
 composer require --dev orm-fixtures fakerphp/faker<br>
 composer require logger -> met à jour les fichiers composer.json et composer.lock, puis place le code dans le dossier vendor/<br>
 
+mise a jour symfo 7.4 -> composer update "symfony/*" --with-all-dependencies<br>
+
 # Commande GIT
 git init (initialisé)<br>
 git branch -M main (mettre sur la branche principale)<br>
@@ -137,4 +139,21 @@ Quand on impose un label ça affichera le texte mis par défaut
 ![code label defaut](./docs/codelabel.png)<br>
 ![label defaut](./docs/labelfrm.png)<br>
 ![label transmission](./docs/transmission.png)<br>
+
+# La gestion de sécurité
+composer require symfony/security-bundle -> permet connexion, déconnexion, hashage de mot de passe et des méthode is_granted() pour les pages<br>
+
+composer require symfony/http-client ->vérifie que un mot de passe à pas fuité sur internet<br>
+
+composer require symfony/validator -> lit les assert et est déjà installer avec les formulaires<br>
+
+## crée une nouvel entité user
+php bin/console make:entity User
+
+Si tu fais une erreur tu peux supprimer avec...<br>
+del src\Entity\User.php<br>
+del src\Repository\UserRepository.php<br>
+vérifier la migration : dir migrations <br>
+![UserEntity](./docs/userentity.png)<br>
+
 
